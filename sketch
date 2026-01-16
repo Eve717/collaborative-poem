@@ -1,0 +1,41 @@
+from py5canvas import *
+
+amt = 0.1
+brush_x = 0.0
+brush_y = 0.0
+
+def setup():
+    create_canvas(515,512)
+    background(0)
+
+def draw():
+    #background(0)
+    circle(mouse_x,mouse_y,50)
+    
+    if dragging:
+        circle(mouse_x,mouse_y,10)
+
+    global brush_x, brush_y
+
+    dx = (mouse_x - brush_x) * amt
+    dy = (mouse_y - brush_y) * amt
+    brush_x = brush_x + dx
+    brush_y = brush_y + dy
+
+    d = dist(brush_x,brush_y,brush_x + dx,brush_y + dy)
+    scale_factor = remap(d,0,50,0.1,1.0)
+
+    angle = atan2(dy,dx)
+
+    no_stroke()
+    fill(random(0,255),random(0,255),random(0,255))
+    line(brush_x, brush_y,  brush_x+dx, brush_y+dy)
+    push_matrix()
+    translate(brush_x, brush_y)
+    rotate(angle)
+    scale(scale_factor)
+    triangle(0, -50, 100, 0, 0, 50)
+    pop_matrix()
+
+
+run()
